@@ -1,0 +1,781 @@
+/* ==========================================================
+   My Blog 스타일 — 검은 배경 + 회백색 글자
+   - 배경은 항상 검은색, 글자와 강조는 모두 회백색 계열(채도 있는 색 없음).
+   - 강조는 색 대신 밝기(더 밝은 회백색), 굵기, 밑줄, 테두리로 구분한다.
+   - 색상은 모두 CSS 변수로 관리한다.
+   - 모바일 우선: 기본은 휴대폰, min-width 미디어 쿼리로 확장.
+   ========================================================== */
+
+/* ---------- 테마 변수 ---------- */
+:root {
+  /* 바탕 */
+  --bg: #050507;
+  --surface: #0c0d13;
+  --surface-2: #13151e;
+  --border: #22252f;
+
+  /* 글자 */
+  --text: #e2e5ec;
+  --text-muted: #9aa1b0;
+
+  /* 강조색: 제목·링크용 밝은 회백색, 라벨용 옅은 회백색 */
+  --accent: #f3f4f7;
+  --accent-2: #b8bdc8;
+
+  /* 강조색에서 파생되는 값 */
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 35%, transparent);
+
+  --code-bg: #0a0b11;
+  --code-text: #e2e5ec;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+    "Malgun Gothic", "맑은 고딕", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "D2Coding",
+    "Liberation Mono", monospace;
+
+  --content-width: 700px;
+  --wide-width: 1120px;
+  --gutter: 16px;
+  --radius: 6px;
+
+  color-scheme: dark;
+}
+
+/* ---------- 기본 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--bg);
+}
+
+body {
+  position: relative;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* 배경 장식: 아주 옅은 격자. 글 읽기를 방해하지 않을 만큼만. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 40px 40px;
+}
+
+::selection {
+  background: var(--accent);
+  color: #000;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wide-width) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: var(--gutter);
+  top: 8px;
+  z-index: 10;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+/* 작은 제목(라벨): TAGS, POSTS, CONTENTS */
+.side-heading {
+  margin: 0 0 12px;
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+/* ---------- 헤더 / 푸터 ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--accent-line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.site-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+}
+
+.site-title:hover {
+  text-decoration: none;
+}
+
+.logo-mark {
+  color: var(--accent-2);
+}
+
+.site-footer {
+  margin-top: 80px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.site-footer p {
+  margin: 24px 0;
+}
+
+/* ---------- 메인: 히어로 ---------- */
+.hero {
+  padding: 48px 0 32px;
+}
+
+.hero-kicker {
+  margin: 0 0 8px;
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.hero-title {
+  margin: 0;
+  color: var(--accent);
+  font-size: 2.4rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* 터미널처럼 깜빡이는 커서 */
+.cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.9em;
+  margin-left: 0.15em;
+  vertical-align: -0.05em;
+  background: var(--accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hero-desc {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+}
+
+/* ---------- 메인: 태그 + 글 목록 배치 ---------- */
+.home-grid {
+  display: grid;
+  gap: 32px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 2px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.tag::before {
+  content: "#";
+  margin-right: 2px;
+  color: var(--accent-2);
+}
+
+.tag:hover {
+  text-decoration: none;
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+
+.tag.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* "전체" 태그에는 # 표시를 붙이지 않는다 */
+.tag-list .tag:first-child::before {
+  content: none;
+}
+
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-card {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.post-card:first-child {
+  padding-top: 0;
+}
+
+.post-card:last-child {
+  border-bottom: 0;
+}
+
+.post-card-title {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.post-card-title a {
+  color: var(--text);
+}
+
+.post-card-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.post-card-desc {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+}
+
+.empty {
+  padding: 48px 0;
+  color: var(--text-muted);
+  text-align: center;
+  list-style: none;
+}
+
+/* ---------- 글 페이지 ---------- */
+.back-link {
+  margin: 24px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.back-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-muted);
+}
+
+.back-link a:hover {
+  color: var(--accent);
+}
+
+.post-grid {
+  display: grid;
+  gap: 48px;
+}
+
+/* 본문 칸은 읽기 좋은 폭으로 제한 */
+.post-main {
+  min-width: 0;
+  max-width: var(--content-width);
+}
+
+.post-header {
+  padding: 8px 0 28px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--accent-line);
+}
+
+.post-title {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-size: 1.9rem;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+/* 목차: 좁은 화면에서는 숨기고, 넓은 화면에서 오른쪽에 고정 */
+.toc {
+  display: none;
+}
+
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+}
+
+.toc-link {
+  display: block;
+  margin-left: -1px;
+  padding: 5px 0 5px 14px;
+  border-left: 1px solid transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.toc-link:hover {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  text-decoration: none;
+}
+
+.toc-h3 {
+  padding-left: 28px;
+  font-size: 0.8rem;
+}
+
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.post-nav a {
+  display: block;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-nav a:hover {
+  border-color: var(--accent-line);
+  border-color: var(--accent-line);
+  text-decoration: none;
+}
+
+.post-nav .next {
+  text-align: right;
+}
+
+.post-nav-label {
+  display: block;
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.post-nav-title {
+  display: block;
+  font-weight: 600;
+}
+
+/* ---------- 본문(마크다운 결과) ----------
+   본문 글자는 --text(회백색). 네온은 제목, 링크, 표시 요소에만. */
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  margin: 2.2em 0 0.7em;
+  scroll-margin-top: 80px;
+}
+
+.prose h1 {
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+
+.prose h2 {
+  position: relative;
+  font-size: 1.4rem;
+  color: var(--accent);
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose h2::before {
+  content: "## ";
+  color: var(--accent-2);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+
+.prose h3 {
+  font-size: 1.2rem;
+  color: var(--accent-2);
+}
+
+.prose h4 { font-size: 1.05rem; }
+
+.prose h5,
+.prose h6 {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre,
+.prose .table-wrap {
+  margin: 0 0 1.3em;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5em;
+}
+
+.prose li {
+  margin: 0.3em 0;
+}
+
+.prose li::marker {
+  color: var(--accent);
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin: 0.3em 0 0;
+}
+
+.prose li.task {
+  list-style: none;
+  margin-left: -1.4em;
+}
+
+.prose li.task input {
+  margin: 0 0.4em 0 0;
+  vertical-align: -1px;
+  accent-color: var(--accent);
+}
+
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.prose strong {
+  font-weight: 700;
+  color: #fff;
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5em auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.prose hr {
+  margin: 2.5em 0;
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.prose blockquote {
+  padding: 0.6em 1em;
+  border-left: 3px solid var(--accent-2);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* 인라인 코드 */
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--accent);
+  word-break: break-word;
+}
+
+/* 코드 블록: 블록 안에서만 가로 스크롤 */
+.prose pre {
+  position: relative;
+  overflow-x: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent-line);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  color: var(--code-text);
+  font-size: inherit;
+  word-break: normal;
+  white-space: pre;
+}
+
+.copy-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.copy-button:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+
+.prose pre:hover .copy-button,
+.copy-button:focus-visible {
+  opacity: 1;
+}
+
+/* 터치 기기에서는 항상 보이게 */
+@media (hover: none) {
+  .copy-button {
+    opacity: 1;
+  }
+}
+
+/* 표: 좁은 화면에서는 표만 가로 스크롤 */
+.prose .table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.prose th,
+.prose td {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.prose th {
+  background: var(--surface-2);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- 태블릿 이상 ---------- */
+@media (min-width: 640px) {
+  :root {
+    --gutter: 24px;
+  }
+
+  body {
+    font-size: 18px;
+  }
+
+  .hero {
+    padding: 72px 0 40px;
+  }
+
+  .hero-title {
+    font-size: 3.2rem;
+  }
+
+  .post-title {
+    font-size: 2.4rem;
+  }
+
+  .post-nav {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .prose td {
+    white-space: normal;
+  }
+}
+
+/* ---------- 데스크톱 ---------- */
+@media (min-width: 1024px) {
+  .header-inner {
+    height: 64px;
+  }
+
+  .hero-title {
+    font-size: 3.8rem;
+  }
+
+  /* 왼쪽: 태그 사이드바(고정), 오른쪽: 글 목록 */
+  .home-grid {
+    grid-template-columns: 200px 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 96px;
+  }
+
+  .sidebar .tag-list {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* 왼쪽: 본문, 오른쪽: 목차(고정) */
+  .post-grid {
+    grid-template-columns: minmax(0, var(--content-width)) 220px;
+    justify-content: center;
+    gap: 64px;
+  }
+
+  .toc {
+    display: block;
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
+
+  .toc[hidden] {
+    display: none;
+  }
+}
+
+/* ---------- 움직임 줄이기 설정 존중 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

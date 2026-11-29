@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Blog</title>
+  <meta name="description" content="마크다운으로 쓰는 개인 블로그">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050507">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/list.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-title" href="./"><span class="logo-mark" aria-hidden="true">&gt;_</span>MY BLOG</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="hero-kicker">// hello, world</p>
+      <h1 class="hero-title">안녕하세요<span class="cursor" aria-hidden="true"></span></h1>
+      <p class="hero-desc">생각과 배운 것을 기록하는 곳입니다.</p>
+    </section>
+
+    <div class="home-grid">
+      <aside id="tag-filter" class="sidebar" hidden>
+        <h2 class="side-heading">TAGS</h2>
+        <nav class="tag-list" aria-label="태그로 거르기"></nav>
+      </aside>
+
+      <section class="posts" aria-labelledby="posts-heading">
+        <h2 id="posts-heading" class="side-heading">POSTS</h2>
+        <ul id="post-list" class="post-list" aria-busy="true">
+          <li class="empty">불러오는 중…</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 My Blog <span aria-hidden="true">/</span> made with plain HTML·CSS·JS</p>
+    </div>
+  </footer>
+</body>
+</html>
